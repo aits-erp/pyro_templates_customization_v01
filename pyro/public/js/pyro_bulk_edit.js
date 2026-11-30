@@ -517,7 +517,10 @@ if (
         // Do not freeze UI before this section.
         // ====================================================
 
-        frm.clear_table(child_fieldname);
+        // frm.clear_table(child_fieldname);
+        // Do not clear existing Sales Order Item rows.
+// New template rows will be added below.
+        let importedSoRows = [];
 
 
         rows.forEach(function (r) {
@@ -532,7 +535,7 @@ if (
 
             let row =
                 frm.add_child(child_fieldname);
-
+            importedSoRows.push(row);
 
             columns.forEach(function (c) {
 
@@ -740,10 +743,13 @@ if (
                 );
 
 
-                let soItems =
-                    frm.doc[
-                        child_fieldname
-                    ] || [];
+                // let soItems =
+                //     frm.doc[
+                //         child_fieldname
+                //     ] || [];
+
+                // Update only the rows imported in this upload
+                let soItems = importedSoRows;
 
 
                 // ============================================
