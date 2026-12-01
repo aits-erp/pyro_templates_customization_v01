@@ -411,9 +411,10 @@ if (
 
             primary_action_label: "Save",
 
-            primary_action: function () {
+    primary_action: function () {
 
-    let rows = getRowsFromTable();
+        let rows = getRowsFromTable();
+        let importedSoRows = [];
     // let originalSalesOrderDeliveryDate = frm.doc.delivery_date;
     // ====================================================
     // BASIC VALIDATION
@@ -520,7 +521,7 @@ if (
         // frm.clear_table(child_fieldname);
         // Do not clear existing Sales Order Item rows.
 // New template rows will be added below.
-        let importedSoRows = [];
+        // let importedSoRows = [];
 
 
         rows.forEach(function (r) {
