@@ -534,9 +534,25 @@ if (
             }
 
 
-            let row =
-                frm.add_child(child_fieldname);
-            importedSoRows.push(row);
+            // let row =
+            //     frm.add_child(child_fieldname);
+            // importedSoRows.push(row);
+
+            // Find an existing empty Sales Order Item row
+        let row = (frm.doc[child_fieldname] || []).find(function (existingRow) {
+            return (
+                !existingRow.item_code &&
+                (!anchor_field || !existingRow[anchor_field])
+            );
+        });
+
+        // If no empty row exists, create a new row
+        if (!row) {
+            row = frm.add_child(child_fieldname);
+        }
+
+        // Track only rows imported from this Excel upload
+        importedSoRows.push(row);
 
             columns.forEach(function (c) {
 
