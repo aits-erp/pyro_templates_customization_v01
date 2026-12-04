@@ -296,6 +296,11 @@ doc_events = {
     }
 }
 
+doctype_js = {
+    "Delivery Note": "public/js/so_item_field_copy.js",
+    "Sales Invoice": "public/js/so_item_field_copy.js"
+}
+
 app_include_js = [
     "/assets/pyro/js/pyro_bulk_edit.js",
     "/assets/pyro/js/pyro_global.js",
